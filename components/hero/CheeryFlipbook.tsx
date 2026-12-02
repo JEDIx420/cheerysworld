@@ -103,6 +103,7 @@ export function CheeryFlipbook() {
                   alt={`Cheery physical pose photograph ${idx + 1}`}
                   fill
                   priority={idx === 0}
+                  loading={idx === 0 ? "eager" : "lazy"}
                   sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 420px"
                   className="object-cover object-top"
                 />
@@ -123,7 +124,7 @@ export function CheeryFlipbook() {
               setIsPlaying((p) => !p);
             }}
             aria-label={isPlaying ? "Pause flipbook" : "Play flipbook"}
-            className="absolute bottom-3 right-3 z-30 p-2 rounded-full bg-stone-900/80 hover:bg-stone-900 text-stone-200 hover:text-white backdrop-blur-xs border border-white/20 transition-all cursor-pointer opacity-80 hover:opacity-100"
+            className="absolute bottom-3 right-3 z-30 w-10 h-10 flex items-center justify-center rounded-full bg-stone-900/80 hover:bg-stone-900 text-stone-200 hover:text-white backdrop-blur-xs border border-white/20 transition-all cursor-pointer opacity-80 hover:opacity-100"
           >
             {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
           </button>

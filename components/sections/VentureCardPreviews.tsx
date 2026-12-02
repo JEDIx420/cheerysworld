@@ -39,7 +39,7 @@ export function AnimDaddyVenturePreview() {
         </span>
         <Link
           href="/anim-daddy"
-          className="inline-flex items-center gap-1 text-stone-900 font-bold hover:underline"
+          className="inline-flex items-center gap-1 py-2 min-h-[40px] text-stone-900 font-bold hover:underline"
         >
           Explore Mentoring <ArrowUpRight className="w-3.5 h-3.5" />
         </Link>

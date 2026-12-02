@@ -31,14 +31,14 @@ export function WhatsAppButton() {
   return (
     <aside
       aria-label="Direct WhatsApp Contact"
-      className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 print:hidden"
+      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 print:hidden"
     >
       <a
         href={href}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with Cheery on WhatsApp"
-        className="group relative flex items-center gap-2.5 bg-stone-900 hover:bg-stone-950 text-stone-100 pl-3.5 pr-4 py-3 rounded-full border-2 border-stone-800 shadow-2xl hover:shadow-stone-900/30 transition-all duration-300 hover:scale-[1.03] active:scale-95 focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:ring-offset-2"
+        className="group relative flex items-center justify-center gap-2.5 bg-stone-900 hover:bg-stone-950 text-stone-100 w-11 h-11 sm:w-auto sm:h-auto sm:pl-3.5 sm:pr-4 sm:py-3 rounded-full border-2 border-stone-800 shadow-2xl hover:shadow-stone-900/30 transition-all duration-300 hover:scale-[1.03] active:scale-95 focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:ring-offset-2"
       >
         {/* Chat icon with WhatsApp green live status dot */}
         <div className="relative flex items-center justify-center">

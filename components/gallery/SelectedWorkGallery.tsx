@@ -62,7 +62,7 @@ export function SelectedWorkGallery({
                 <button
                   key={opt.id}
                   onClick={() => setFilter(opt.id)}
-                  className={`px-4 py-2 text-xs md:text-sm font-mono rounded-full border transition-all cursor-pointer ${
+                  className={`px-4 py-2.5 min-h-[40px] text-xs md:text-sm font-mono rounded-full border transition-all cursor-pointer ${
                     filter === opt.id
                       ? "bg-stone-900 text-stone-50 border-stone-900 shadow-sm"
                       : "bg-white text-stone-700 border-stone-300 hover:border-stone-900 hover:bg-stone-50"

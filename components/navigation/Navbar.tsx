@@ -103,14 +103,14 @@ export function Navbar() {
           <div className="flex items-center gap-2 lg:hidden">
             <Link
               href="/cart"
-              className="p-2 rounded-full border border-stone-300 bg-white/80 text-stone-800"
+              className="w-10 h-10 flex items-center justify-center rounded-full border border-stone-300 bg-white/80 text-stone-800"
               aria-label="Cart preview"
             >
               <ShoppingBag className="w-4 h-4" />
             </Link>
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="p-2.5 rounded-full border border-stone-300 bg-white text-stone-900 shadow-xs focus:outline-hidden"
+              className="w-10 h-10 flex items-center justify-center rounded-full border border-stone-300 bg-white text-stone-900 shadow-xs focus:outline-hidden"
               aria-label={isOpen ? "Close menu" : "Open menu"}
               aria-expanded={isOpen}
             >
@@ -122,7 +122,7 @@ export function Navbar() {
 
       {/* Mobile Drawer Menu */}
       {isOpen && (
-        <div className="lg:hidden fixed inset-x-0 top-[65px] bg-[#faf8f5] border-b border-stone-300 p-6 shadow-2xl transition-all animate-in slide-in-from-top-4">
+        <div className="lg:hidden fixed inset-x-0 top-[65px] max-h-[calc(100dvh-65px)] overflow-y-auto bg-[#faf8f5] border-b border-stone-300 p-5 sm:p-6 shadow-2xl transition-all animate-in slide-in-from-top-4">
           <div className="flex flex-col gap-3">
             <span className="text-[10px] font-mono tracking-widest text-stone-400 uppercase">
               The Creative Expressions

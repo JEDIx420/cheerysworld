@@ -49,7 +49,7 @@ export default function CheeryFicPage() {
                 Venture 01 • Visual Studio
               </div>
 
-              <h1 className="text-5xl sm:text-6xl md:text-7xl font-black font-serif tracking-tight text-stone-950">
+              <h1 className="text-[34px] leading-[1.08] sm:text-5xl md:text-6xl lg:text-7xl font-black font-serif tracking-tight text-stone-950 break-words">
                 cheery_caricature
               </h1>
 

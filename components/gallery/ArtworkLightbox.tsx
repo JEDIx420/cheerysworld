@@ -46,20 +46,20 @@ export function ArtworkLightbox({ items, initialIndex, onClose }: LightboxProps)
       onClick={onClose}
     >
       <div
-        className="relative max-w-5xl w-full bg-[#faf8f5] text-stone-900 rounded-2xl shadow-2xl overflow-hidden border-2 border-stone-800 flex flex-col md:flex-row max-h-[90vh]"
+        className="relative max-w-5xl w-full bg-[#faf8f5] text-stone-900 rounded-2xl shadow-2xl overflow-y-auto border-2 border-stone-800 flex flex-col md:flex-row max-h-[90dvh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close button */}
         <button
           onClick={onClose}
           aria-label="Close modal"
-          className="absolute top-4 right-4 z-20 p-2 rounded-full bg-stone-900/10 hover:bg-stone-900 text-stone-900 hover:text-white transition-colors cursor-pointer"
+          className="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 w-10 h-10 flex items-center justify-center rounded-full bg-stone-900/15 hover:bg-stone-900 text-stone-900 hover:text-white transition-colors cursor-pointer"
         >
           <X className="w-5 h-5" />
         </button>
 
         {/* Image preview area */}
-        <div className="relative md:w-3/5 bg-stone-100 flex items-center justify-center p-6 min-h-[320px] md:min-h-[500px]">
+        <div className="relative md:w-3/5 bg-stone-100 flex items-center justify-center p-4 sm:p-6 min-h-[220px] sm:min-h-[320px] md:min-h-[500px]">
           <div className="relative w-full h-full max-h-[70vh] flex items-center justify-center">
             <Image
               src={current.imageSrc}

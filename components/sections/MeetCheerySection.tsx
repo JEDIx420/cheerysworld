@@ -11,13 +11,13 @@ export function MeetCheerySection() {
     <section className="py-20 md:py-28 bg-[#faf8f5] relative border-b border-stone-200/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="bg-white rounded-3xl border-2 border-stone-800 p-8 sm:p-12 md:p-16 shadow-xl relative overflow-hidden">
+        <div className="bg-white rounded-3xl border-2 border-stone-800 p-5 sm:p-10 md:p-16 shadow-xl relative overflow-hidden">
           {/* Subtle doodle stamp */}
           <div className="absolute top-6 right-6 opacity-10 pointer-events-none">
             <CheerySmileDoodle size={180} />
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             
             {/* Left portrait photograph column */}
             <div className="lg:col-span-5 flex flex-col items-center">
@@ -28,7 +28,7 @@ export function MeetCheerySection() {
                     src="/cheery-portrait-studio.jpg"
                     alt="Cheery Thomas Cherian - Artist, Animator, and Founder of Cheerys World holding pens and brushes"
                     fill
-                    priority
+                    loading="lazy"
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 420px"
                     className="object-cover object-[center_28%]"
                   />

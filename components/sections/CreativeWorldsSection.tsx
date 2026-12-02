@@ -38,31 +38,31 @@ export function CreativeWorldsSection() {
           </p>
         </div>
 
-        {/* Responsive Sticky Card Stacking Container */}
-        <div className="relative flex flex-col gap-10 md:gap-16 pb-20">
+        {/* Responsive Sticky Card Stacking Container (sticky on lg+ desktop only so mobile cards never clip/trap CTAs) */}
+        <div className="relative flex flex-col gap-8 md:gap-12 lg:gap-16 pb-12 lg:pb-20">
           {VENTURES.map((venture, index) => {
             const isEven = index % 2 === 1;
             const Icon = worldIcons[index % worldIcons.length];
-            // Progressive top offset for stacking on desktop/tablet/mobile
+            // Progressive top offset for stacking on desktop (lg+)
             const topOffset = 85 + index * 20;
 
             return (
               <div
                 key={venture.id}
-                className="sticky rounded-3xl transition-all duration-300 shadow-2xl"
+                className="relative lg:sticky rounded-3xl transition-all duration-300 shadow-xl lg:shadow-2xl"
                 style={{
                   top: `${topOffset}px`,
                   zIndex: index + 1,
                 }}
               >
-                <div className="bg-white rounded-3xl border-2 border-stone-900 p-6 sm:p-10 md:p-12 overflow-hidden relative">
+                <div className="bg-white rounded-3xl border-2 border-stone-900 p-5 sm:p-8 md:p-12 overflow-hidden relative">
                   
                   {/* Big Number Watermark */}
-                  <span className="absolute top-2 right-6 text-8xl sm:text-9xl md:text-[140px] font-black font-serif text-stone-100 select-none pointer-events-none -z-0">
+                  <span className="absolute top-2 right-4 sm:right-6 text-7xl sm:text-9xl md:text-[140px] font-black font-serif text-stone-100 select-none pointer-events-none -z-0">
                     {venture.number}
                   </span>
 
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center relative z-10">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center relative z-10">
                     
                     {/* Text Narrative Column */}
                     <div className={`lg:col-span-7 ${isEven ? "lg:order-2" : "lg:order-1"}`}>
@@ -75,7 +75,7 @@ export function CreativeWorldsSection() {
                         </div>
                       </div>
 
-                      <h3 className="text-3xl sm:text-4xl md:text-5xl font-black font-serif tracking-tight text-stone-900 mt-2">
+                      <h3 className="text-[28px] leading-tight sm:text-4xl md:text-5xl font-black font-serif tracking-tight text-stone-900 mt-2 break-words">
                         {venture.name}
                       </h3>
 
@@ -144,7 +144,7 @@ export function CreativeWorldsSection() {
                             <span className="font-semibold">Original Studio Art</span>
                             <Link
                               href={venture.actionHref}
-                              className="inline-flex items-center gap-1 text-stone-900 font-bold hover:underline"
+                              className="inline-flex items-center gap-1 py-2 min-h-[40px] text-stone-900 font-bold hover:underline"
                             >
                               Explore World <ArrowUpRight className="w-3.5 h-3.5" />
                             </Link>

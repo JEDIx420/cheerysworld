@@ -35,23 +35,23 @@ export function HomeHero() {
         });
       }
 
-      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      const tl = gsap.timeline({ defaults: { ease: "power3.out", duration: 0.35 } });
 
       tl.from(".hero-badge", {
-        y: -15,
+        y: -10,
         opacity: 0,
-        duration: 0.6,
+        duration: 0.3,
       })
         .from(
           ".hero-title-char",
           {
-            y: 40,
+            y: 24,
             opacity: 0,
-            stagger: 0.04,
-            duration: 0.7,
-            ease: "back.out(1.4)",
+            stagger: 0.025,
+            duration: 0.35,
+            ease: "back.out(1.2)",
           },
-          "-=0.3"
+          "-=0.2"
         );
 
       if (underlinePath) {
@@ -59,49 +59,48 @@ export function HomeHero() {
           underlinePath,
           {
             strokeDashoffset: 0,
-            duration: 0.8,
+            duration: 0.45,
             ease: "power2.inOut",
           },
-          "-=0.4"
+          "-=0.25"
         );
       }
 
       tl.from(
         ".hero-tagline",
         {
-          y: 20,
+          y: 12,
           opacity: 0,
-          duration: 0.6,
+          duration: 0.3,
         },
-        "-=0.4"
+        "-=0.3"
       )
         .from(
           ".hero-subcopy",
           {
-            y: 15,
+            y: 10,
             opacity: 0,
-            duration: 0.5,
+            duration: 0.3,
           },
-          "-=0.3"
+          "-=0.25"
         )
         .from(
           ".hero-pillar",
           {
-            y: 20,
+            y: 12,
             opacity: 0,
-            stagger: 0.06,
-            duration: 0.5,
-            ease: "back.out(1.2)",
+            stagger: 0.03,
+            duration: 0.3,
           },
-          "-=0.3"
+          "-=0.2"
         )
         .from(
           ".hero-cta",
           {
-            scale: 0.95,
+            y: 8,
             opacity: 0,
-            stagger: 0.1,
-            duration: 0.5,
+            stagger: 0.05,
+            duration: 0.3,
           },
           "-=0.2"
         );
@@ -112,14 +111,14 @@ export function HomeHero() {
   return (
     <section
       ref={heroRef}
-      className="relative min-h-[92vh] flex items-center justify-center pt-28 pb-16 overflow-hidden border-b border-stone-200/80 paper-texture"
+      className="relative lg:min-h-[92vh] flex items-center justify-center pt-24 sm:pt-28 pb-12 sm:pb-16 overflow-hidden border-b border-stone-200/80 paper-texture"
     >
       {/* Background ambient lighting */}
       <div className="absolute -top-12 -right-12 w-96 h-96 rounded-full bg-amber-100/40 blur-3xl pointer-events-none" />
       <div className="absolute -bottom-20 -left-20 w-96 h-96 rounded-full bg-blue-100/40 blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-8 items-center">
           
           {/* Main Hero Copy & Identity */}
           <div className="lg:col-span-7 flex flex-col justify-center text-left">
