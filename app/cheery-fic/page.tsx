@@ -34,17 +34,17 @@ export default function CheeryFicPage() {
   ];
 
   return (
-    <main className="min-h-screen pt-24 pb-20 bg-[#faf8f5]">
+    <main className="min-h-screen pt-20 sm:pt-24 pb-16 sm:pb-20 bg-[#faf8f5]">
       
       {/* Intro Hero */}
-      <section className="py-16 md:py-24 border-b border-stone-200/80 relative overflow-hidden">
+      <section className="pt-4 sm:pt-6 pb-12 md:pb-16 border-b border-stone-200/80 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             
             {/* Left Hero Copy */}
             <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-900 text-xs font-mono font-bold uppercase tracking-wider mb-6">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-900 text-xs font-mono font-bold uppercase tracking-wider mb-3 sm:mb-4">
                 <SparkleDoodle size={14} className="text-amber-600" />
                 Venture 01 • Visual Studio
               </div>
@@ -57,20 +57,20 @@ export default function CheeryFicPage() {
                 <ScribbleUnderline className="text-amber-500 w-56 sm:w-80" />
               </div>
 
-              <p className="mt-6 text-xl sm:text-2xl font-serif italic text-amber-900 leading-snug">
+              <p className="mt-3 sm:mt-4 text-lg sm:text-2xl font-serif italic text-amber-900 leading-snug">
                 &ldquo;Where faces become caricatures, ideas become illustrations, and creativity finds a form people can keep, gift or share.&rdquo;
               </p>
 
-              <p className="mt-4 text-stone-600 text-base sm:text-lg max-w-xl leading-relaxed">
+              <p className="mt-3 text-stone-600 text-sm sm:text-lg max-w-xl leading-relaxed">
                 cheery_caricature is the playful visual studio of Cheerys. We celebrate real people by turning personality, laughter, and character into unforgettable art.
               </p>
 
               {/* Offerings pills */}
-              <div className="mt-8 flex flex-wrap gap-2.5">
+              <div className="mt-5 sm:mt-6 flex flex-wrap gap-2">
                 {["Solo Caricatures", "Couples & Weddings", "Family Keepsakes", "Corporate Avatars", "Line Art & Faith"].map((pill) => (
                   <span
                     key={pill}
-                    className="px-3.5 py-1.5 rounded-full bg-white border border-stone-300 text-stone-800 text-xs font-mono font-medium shadow-xs"
+                    className="px-3 py-1 rounded-full bg-white border border-stone-300 text-stone-800 text-xs font-mono font-medium shadow-xs"
                   >
                     ✓ {pill}
                   </span>
@@ -78,10 +78,10 @@ export default function CheeryFicPage() {
               </div>
 
               {/* Commission Action CTA */}
-              <div className="mt-10 flex flex-wrap items-center gap-4">
+              <div className="mt-6 sm:mt-7 flex flex-wrap items-center gap-3 sm:gap-4">
                 <a
                   href="#commission"
-                  className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-stone-900 text-white font-mono text-sm font-bold hover:bg-amber-600 transition-colors shadow-lg cursor-pointer group"
+                  className="inline-flex items-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-stone-900 text-white font-mono text-xs sm:text-sm font-bold hover:bg-amber-600 transition-colors shadow-lg cursor-pointer group"
                 >
                   <Sparkles className="w-4 h-4 text-amber-400 group-hover:scale-110 transition-transform" />
                   Commission a Caricature ↓
@@ -89,7 +89,7 @@ export default function CheeryFicPage() {
 
                 <a
                   href="#live-draw-demo"
-                  className="inline-flex items-center gap-1.5 px-6 py-4 rounded-full bg-white border border-stone-300 text-stone-800 font-mono text-xs font-semibold hover:bg-stone-50"
+                  className="inline-flex items-center gap-1.5 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full bg-white border border-stone-300 text-stone-800 font-mono text-xs font-semibold hover:bg-stone-50"
                 >
                   Watch Drawing in Motion ↓
                 </a>

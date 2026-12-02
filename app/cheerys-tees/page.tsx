@@ -86,21 +86,21 @@ export default function CheerysTeesPage() {
   ];
 
   return (
-    <main className="min-h-screen pt-24 pb-20 bg-[#faf8f5]">
+    <main className="min-h-screen pt-20 sm:pt-24 pb-16 sm:pb-20 bg-[#faf8f5]">
       
       {/* Hero Section */}
-      <section className="py-16 md:py-24 border-b border-stone-200/80 relative overflow-hidden">
+      <section className="pt-4 sm:pt-6 pb-12 md:pb-16 border-b border-stone-200/80 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             
             <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/30 text-orange-950 text-xs font-mono font-bold uppercase tracking-wider mb-6">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/30 text-orange-950 text-xs font-mono font-bold uppercase tracking-wider mb-3 sm:mb-4">
                 <SparkleDoodle size={14} className="text-orange-700" />
                 Venture 04 • Apparel & Merchandise
               </div>
 
-              <h1 className="text-5xl sm:text-6xl md:text-7xl font-black font-serif tracking-tight text-stone-950">
+              <h1 className="text-4xl sm:text-6xl md:text-7xl font-black font-serif tracking-tight text-stone-950">
                 cheerys_tees
               </h1>
 
@@ -108,15 +108,15 @@ export default function CheerysTeesPage() {
                 <ScribbleUnderline className="text-orange-700 w-56 sm:w-80" />
               </div>
 
-              <p className="mt-6 text-xl sm:text-2xl font-serif italic text-orange-950 leading-snug">
+              <p className="mt-3 sm:mt-4 text-lg sm:text-2xl font-serif italic text-orange-950 leading-snug">
                 &ldquo;Everyday apparel becomes a canvas for personality, faith, identity, celebration and self-expression.&rdquo;
               </p>
 
-              <p className="mt-4 text-stone-700 text-base sm:text-lg max-w-xl leading-relaxed">
+              <p className="mt-3 text-stone-700 text-sm sm:text-lg max-w-xl leading-relaxed">
                 Giving T-shirts and merchandise a face-lift through customisable prints and artistic designs that tell your personal story.
               </p>
 
-              <div className="mt-8 flex flex-wrap gap-2.5">
+              <div className="mt-5 sm:mt-6 flex flex-wrap gap-2">
                 {["Custom Prints", "Faith & Scripture", "Streetwear Typography", "Events & Teams", "Made to Order"].map((tag) => (
                   <span
                     key={tag}
@@ -127,10 +127,10 @@ export default function CheerysTeesPage() {
                 ))}
               </div>
 
-              <div className="mt-10 flex flex-wrap items-center gap-4">
+              <div className="mt-6 sm:mt-7 flex flex-wrap items-center gap-3 sm:gap-4">
                 <a
                   href="#collection"
-                  className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-stone-900 text-white font-mono text-sm font-bold hover:bg-orange-700 transition-colors shadow-lg"
+                  className="inline-flex items-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-stone-900 text-white font-mono text-xs sm:text-sm font-bold hover:bg-orange-700 transition-colors shadow-lg"
                 >
                   <Shirt className="w-4 h-4 text-orange-400" />
                   Explore Lookbook & Designs
@@ -138,7 +138,7 @@ export default function CheerysTeesPage() {
 
                 <a
                   href="#custom-apparel"
-                  className="inline-flex items-center gap-2 px-6 py-4 rounded-full bg-white border border-stone-300 text-stone-800 font-mono text-xs font-semibold hover:bg-stone-50"
+                  className="inline-flex items-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full bg-white border border-stone-300 text-stone-800 font-mono text-xs font-semibold hover:bg-stone-50"
                 >
                   Batch Order Inquiry ↓
                 </a>

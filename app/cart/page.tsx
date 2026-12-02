@@ -7,7 +7,7 @@ import { ScribbleUnderline } from "@/components/doodles/DoodleIcons";
 
 export default function CartPage() {
   return (
-    <main className="min-h-screen pt-32 pb-24 bg-[#faf8f5]">
+    <main className="min-h-screen pt-22 sm:pt-24 pb-16 sm:pb-20 bg-[#faf8f5]">
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
         
         <div className="text-center mb-10">

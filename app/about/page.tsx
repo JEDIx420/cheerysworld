@@ -106,21 +106,21 @@ export default function AboutPage() {
   ];
 
   return (
-    <main className="min-h-screen pt-24 pb-20 bg-[#faf8f5]">
+    <main className="min-h-screen pt-20 sm:pt-24 pb-16 sm:pb-20 bg-[#faf8f5]">
       
       {/* Intro Hero Section with Real Cheery Portrait */}
-      <section className="py-16 md:py-24 border-b border-stone-200/80">
+      <section className="pt-4 sm:pt-6 pb-12 md:pb-16 border-b border-stone-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             
             <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-stone-900 text-stone-100 text-xs font-mono font-bold uppercase tracking-wider mb-6">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-stone-900 text-stone-100 text-xs font-mono font-bold uppercase tracking-wider mb-3 sm:mb-4">
                 <SparkleDoodle size={14} className="text-amber-400" />
                 The Story Behind CHEERYS
               </div>
 
-              <h1 className="text-5xl sm:text-6xl md:text-7xl font-black font-serif tracking-tight text-stone-950">
+              <h1 className="text-4xl sm:text-6xl md:text-7xl font-black font-serif tracking-tight text-stone-950">
                 Meet Cheery
               </h1>
 
@@ -128,7 +128,7 @@ export default function AboutPage() {
                 <ScribbleUnderline className="text-stone-900 w-56 sm:w-80" />
               </div>
 
-              <div className="mt-6 flex flex-wrap gap-2 text-xs font-mono text-stone-700">
+              <div className="mt-4 sm:mt-5 flex flex-wrap gap-2 text-xs font-mono text-stone-700">
                 {["Founder", "Artist", "Animator", "Designer", "Storyteller", "Mentor"].map((role) => (
                   <span
                     key={role}
@@ -139,11 +139,11 @@ export default function AboutPage() {
                 ))}
               </div>
 
-              <p className="mt-8 text-xl sm:text-2xl font-serif italic text-stone-800 leading-snug">
+              <p className="mt-4 sm:mt-5 text-lg sm:text-2xl font-serif italic text-stone-800 leading-snug">
                 &ldquo;One name. Four expressions. One creative culture.&rdquo;
               </p>
 
-              <div className="mt-6 space-y-4 text-stone-600 text-base sm:text-lg leading-relaxed">
+              <div className="mt-3 sm:mt-4 space-y-3 text-stone-600 text-sm sm:text-lg leading-relaxed">
                 <p>
                   Cheerys is the creative world of Cheery—an artist, caricaturist, animation director, and mentor whose calling is to infuse ideas, faces, spaces, and stories with unmistakable character and human warmth.
                 </p>
@@ -152,10 +152,10 @@ export default function AboutPage() {
                 </p>
               </div>
 
-              <div className="mt-8 flex items-center gap-4">
+              <div className="mt-5 sm:mt-6 flex items-center gap-4">
                 <a
                   href="#recommendations"
-                  className="inline-flex items-center gap-2 text-xs font-mono font-bold text-stone-900 hover:text-amber-700 transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-stone-900 text-white text-xs font-mono font-bold hover:bg-amber-600 transition-colors shadow-xs"
                 >
                   Read Industry Recommendations ↓
                 </a>

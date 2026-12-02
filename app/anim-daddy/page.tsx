@@ -56,22 +56,22 @@ export default function AnimDaddyPage() {
   ];
 
   return (
-    <main className="min-h-screen pt-24 pb-20 bg-[#faf8f5]">
+    <main className="min-h-screen pt-20 sm:pt-24 pb-16 sm:pb-20 bg-[#faf8f5]">
       
       {/* Hero Section */}
-      <section className="py-16 md:py-24 border-b border-stone-200/80 relative overflow-hidden bg-radial from-blue-900/10 to-transparent">
+      <section className="pt-4 sm:pt-6 pb-12 md:pb-16 border-b border-stone-200/80 relative overflow-hidden bg-radial from-blue-900/10 to-transparent">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             
             {/* Left Hero */}
             <div className="lg:col-span-6">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-900 text-xs font-mono font-bold uppercase tracking-wider mb-6">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-900 text-xs font-mono font-bold uppercase tracking-wider mb-3 sm:mb-4">
                 <SparkleDoodle size={14} className="text-blue-600" />
                 Venture 03 • Animation & Art Mentoring
               </div>
 
-              <h1 className="text-5xl sm:text-6xl md:text-7xl font-black font-serif tracking-tight text-stone-950">
+              <h1 className="text-4xl sm:text-6xl md:text-7xl font-black font-serif tracking-tight text-stone-950">
                 anim_daddy
               </h1>
 
@@ -79,27 +79,27 @@ export default function AnimDaddyPage() {
                 <ScribbleUnderline className="text-blue-600 w-56 sm:w-80" />
               </div>
 
-              <p className="mt-6 text-xl sm:text-2xl font-serif italic text-blue-950 leading-snug">
+              <p className="mt-3 sm:mt-4 text-lg sm:text-2xl font-serif italic text-blue-950 leading-snug">
                 &ldquo;Where passion becomes motion.&rdquo;
               </p>
 
-              <p className="mt-4 text-stone-700 text-base sm:text-lg max-w-xl leading-relaxed">
+              <p className="mt-3 text-stone-700 text-sm sm:text-lg max-w-xl leading-relaxed">
                 The learning and mentoring arm of Cheerys for curious artists who want to understand the craft behind animation, movement, and visual storytelling from 20+ year studio veterans.
               </p>
 
               {/* Mentoring mode pillars */}
-              <div className="mt-8 grid grid-cols-2 sm:grid-cols-3 gap-3">
-                <div className="p-3.5 rounded-xl bg-white border border-stone-200 text-xs font-mono shadow-xs">
+              <div className="mt-5 sm:mt-6 grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
+                <div className="p-2.5 sm:p-3.5 rounded-xl bg-white border border-stone-200 text-xs font-mono shadow-xs">
                   <Video className="w-4 h-4 text-blue-600 mb-1" />
                   <strong className="block text-stone-900">Online Mentoring</strong>
                   <span className="text-stone-500 text-[11px]">Direct 1-on-1 feedback</span>
                 </div>
-                <div className="p-3.5 rounded-xl bg-white border border-stone-200 text-xs font-mono shadow-xs">
+                <div className="p-2.5 sm:p-3.5 rounded-xl bg-white border border-stone-200 text-xs font-mono shadow-xs">
                   <Users className="w-4 h-4 text-blue-600 mb-1" />
                   <strong className="block text-stone-900">Offline Workshops</strong>
                   <span className="text-stone-500 text-[11px]">Intensive in-person masterclasses</span>
                 </div>
-                <div className="p-3.5 rounded-xl bg-white border border-stone-200 text-xs font-mono col-span-2 sm:col-span-1 shadow-xs">
+                <div className="p-2.5 sm:p-3.5 rounded-xl bg-white border border-stone-200 text-xs font-mono col-span-2 sm:col-span-1 shadow-xs">
                   <GraduationCap className="w-4 h-4 text-blue-600 mb-1" />
                   <strong className="block text-stone-900">Old-School Craft</strong>
                   <span className="text-stone-500 text-[11px]">Disney & Warner Bros. principles</span>
@@ -107,10 +107,10 @@ export default function AnimDaddyPage() {
               </div>
 
               {/* CTA */}
-              <div className="mt-10 flex flex-wrap items-center gap-4">
+              <div className="mt-6 sm:mt-7 flex flex-wrap items-center gap-3 sm:gap-4">
                 <a
                   href="#curriculum"
-                  className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-stone-900 text-white font-mono text-sm font-bold hover:bg-blue-600 transition-colors shadow-lg"
+                  className="inline-flex items-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-stone-900 text-white font-mono text-xs sm:text-sm font-bold hover:bg-blue-600 transition-colors shadow-lg"
                 >
                   <BookOpen className="w-4 h-4 text-blue-400" />
                   Explore The Curriculum Tracks

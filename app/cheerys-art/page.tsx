@@ -45,22 +45,22 @@ export default function CheerysArtPage() {
   ];
 
   return (
-    <main className="min-h-screen pt-24 pb-20 bg-[#faf8f5]">
+    <main className="min-h-screen pt-20 sm:pt-24 pb-16 sm:pb-20 bg-[#faf8f5]">
       
       {/* Intro Hero */}
-      <section className="py-16 md:py-24 border-b border-stone-200/80 relative overflow-hidden bg-radial from-purple-900/10 to-transparent">
+      <section className="pt-4 sm:pt-6 pb-12 md:pb-16 border-b border-stone-200/80 relative overflow-hidden bg-radial from-purple-900/10 to-transparent">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             
             {/* Left Hero Copy */}
             <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-900 text-xs font-mono font-bold uppercase tracking-wider mb-6">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-900 text-xs font-mono font-bold uppercase tracking-wider mb-3 sm:mb-4">
                 <SparkleDoodle size={14} className="text-purple-600" />
                 Venture 02 • Fine Art & Painting Work
               </div>
 
-              <h1 className="text-5xl sm:text-6xl md:text-7xl font-black font-serif tracking-tight text-stone-950">
+              <h1 className="text-4xl sm:text-6xl md:text-7xl font-black font-serif tracking-tight text-stone-950">
                 cheerys_art
               </h1>
 
@@ -68,20 +68,20 @@ export default function CheerysArtPage() {
                 <ScribbleUnderline className="text-purple-600 w-56 sm:w-80" />
               </div>
 
-              <p className="mt-6 text-xl sm:text-2xl font-serif italic text-purple-950 leading-snug">
+              <p className="mt-3 sm:mt-4 text-lg sm:text-2xl font-serif italic text-purple-950 leading-snug">
                 &ldquo;Art That Adds Life to Your Space.&rdquo;
               </p>
 
-              <p className="mt-4 text-stone-700 text-base sm:text-lg max-w-xl leading-relaxed">
+              <p className="mt-3 text-stone-700 text-sm sm:text-lg max-w-xl leading-relaxed">
                 Welcome to Cheerys Art & Painting Work, where creativity meets craftsmanship. We create unique, handcrafted artworks designed to bring colour, beauty, and personality into your home, office, and special spaces.
               </p>
 
               {/* Mediums tags */}
-              <div className="mt-8 flex flex-wrap gap-2.5">
+              <div className="mt-5 sm:mt-6 flex flex-wrap gap-2">
                 {["Canvas Painting", "Custom Wall Art", "Clock Dial Painting", "Mixed Media", "Made to Order"].map((pill) => (
                   <span
                     key={pill}
-                    className="px-3.5 py-1.5 rounded-full bg-white border border-stone-300 text-stone-800 text-xs font-mono font-medium shadow-xs"
+                    className="px-3 py-1 rounded-full bg-white border border-stone-300 text-stone-800 text-xs font-mono font-medium shadow-xs"
                   >
                     ✓ {pill}
                   </span>
@@ -89,10 +89,10 @@ export default function CheerysArtPage() {
               </div>
 
               {/* CTAs */}
-              <div className="mt-10 flex flex-wrap items-center gap-4">
+              <div className="mt-6 sm:mt-7 flex flex-wrap items-center gap-3 sm:gap-4">
                 <a
                   href="#artworks-grid"
-                  className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-stone-900 text-white font-mono text-sm font-bold hover:bg-purple-700 transition-colors shadow-lg group"
+                  className="inline-flex items-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-stone-900 text-white font-mono text-xs sm:text-sm font-bold hover:bg-purple-700 transition-colors shadow-lg group"
                 >
                   <Paintbrush className="w-4 h-4 text-purple-400 group-hover:rotate-12 transition-transform" />
                   Explore Artworks & Mediums
@@ -100,7 +100,7 @@ export default function CheerysArtPage() {
 
                 <a
                   href="#custom-inquiry"
-                  className="inline-flex items-center gap-1.5 px-6 py-4 rounded-full bg-white border border-stone-300 text-stone-800 font-mono text-xs font-semibold hover:bg-stone-50"
+                  className="inline-flex items-center gap-1.5 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full bg-white border border-stone-300 text-stone-800 font-mono text-xs font-semibold hover:bg-stone-50"
                 >
                   Commission a Painting ↓
                 </a>

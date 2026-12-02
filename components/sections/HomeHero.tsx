@@ -111,20 +111,20 @@ export function HomeHero() {
   return (
     <section
       ref={heroRef}
-      className="relative lg:min-h-[92vh] flex items-center justify-center pt-24 sm:pt-28 pb-12 sm:pb-16 overflow-hidden border-b border-stone-200/80 paper-texture"
+      className="relative lg:min-h-[85vh] flex items-center justify-center pt-20 sm:pt-24 pb-10 sm:pb-12 overflow-hidden border-b border-stone-200/80 paper-texture"
     >
       {/* Background ambient lighting */}
       <div className="absolute -top-12 -right-12 w-96 h-96 rounded-full bg-amber-100/40 blur-3xl pointer-events-none" />
       <div className="absolute -bottom-20 -left-20 w-96 h-96 rounded-full bg-blue-100/40 blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-8 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
           
           {/* Main Hero Copy & Identity */}
           <div className="lg:col-span-7 flex flex-col justify-center text-left">
             
             {/* Top Eyebrow Tag */}
-            <div className="hero-badge inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-stone-900 text-stone-100 text-xs font-mono tracking-wider uppercase mb-6 w-fit shadow-xs">
+            <div className="hero-badge inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-stone-900 text-stone-100 text-xs font-mono tracking-wider uppercase mb-3 sm:mb-4 w-fit shadow-xs">
               <SparkleDoodle size={14} className="text-amber-400" />
               The Creative Umbrella of Cheery
             </div>
@@ -159,16 +159,16 @@ export function HomeHero() {
             </div>
 
             {/* Supporting Core Positioning Message */}
-            <p className="hero-tagline mt-8 text-xl sm:text-2xl md:text-3xl font-serif italic text-stone-800 leading-snug">
+            <p className="hero-tagline mt-4 sm:mt-5 text-xl sm:text-2xl md:text-3xl font-serif italic text-stone-800 leading-snug">
               &ldquo;One name. Four expressions. One creative culture.&rdquo;
             </p>
 
-            <p className="hero-subcopy mt-4 text-stone-600 text-base sm:text-lg max-w-xl leading-relaxed">
+            <p className="hero-subcopy mt-3 text-stone-600 text-base sm:text-lg max-w-xl leading-relaxed">
               Cheerys brings together four distinct creative ventures—caricatures, fine canvas art, animation mentoring, and custom apparel—connected by one vision: to create, paint, teach, and personalise with heart.
             </p>
 
             {/* Four Action Pillars */}
-            <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-2 max-w-3xl">
+            <div className="mt-5 sm:mt-6 grid grid-cols-2 sm:grid-cols-4 gap-2 max-w-3xl">
               {pillars.map((pillar) => (
                 <div
                   key={pillar.word}
@@ -185,7 +185,7 @@ export function HomeHero() {
             </div>
 
             {/* CTA Buttons */}
-            <div className="mt-10 flex flex-wrap items-center gap-4">
+            <div className="mt-6 sm:mt-7 flex flex-wrap items-center gap-3 sm:gap-4">
               <Link
                 href="#creative-worlds"
                 className="hero-cta inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-stone-950 text-white font-mono text-sm font-semibold hover:bg-amber-600 transition-colors shadow-md group"
