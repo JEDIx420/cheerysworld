@@ -39,7 +39,7 @@ export const INQUIRY_FORMS: Record<FormType, VentureFormConfig> = {
     ventureName: "cheery_caricature",
     ventureCode: "FIC",
     title: "Commission a Caricature",
-    subtitle: "Share your reference photos, stories, and celebration details. Cheery will craft an expressive caricature tailored with personality.",
+    subtitle: "Tell us about the occasion. We can discuss references after agreeing on a brief. Cheery will craft an expressive caricature tailored with personality.",
     accentColor: "amber",
     badgeText: "Venture 01 • Caricature Commission",
     whatsappPrompt: "Hi Cheery, I just submitted an inquiry for a caricature commission.",
@@ -89,14 +89,6 @@ export const INQUIRY_FORMS: Record<FormType, VentureFormConfig> = {
           },
           { id: "occasion", label: "Occasion / Purpose", type: "text", placeholder: "e.g. 25th Wedding Anniversary, Birthday Gift, Farewell" },
           {
-            id: "referencePhotoLink",
-            label: "Reference Photo Link(s)",
-            type: "url",
-            required: true,
-            placeholder: "https://drive.google.com/...",
-            helperText: "Share a Google Drive, Dropbox, or iCloud link containing high-resolution smiling face photos.",
-          },
-          {
             id: "backgroundProps",
             label: "Special Background / Props / Hobbies",
             type: "textarea",
@@ -118,7 +110,7 @@ export const INQUIRY_FORMS: Record<FormType, VentureFormConfig> = {
           { id: "notes", label: "Additional Notes or Questions", type: "textarea", placeholder: "Anything else Cheery should know about the person or project?" },
           {
             id: "consent",
-            label: "I consent to Cheery contacting me via WhatsApp/Email regarding this commission.",
+            label: "I am 18 or older and consent to Cheery contacting me via WhatsApp/Email regarding this commission.",
             type: "checkbox",
             required: true,
           },
@@ -160,17 +152,10 @@ export const INQUIRY_FORMS: Record<FormType, VentureFormConfig> = {
           { id: "roomSpace", label: "Destination Space", type: "text", placeholder: "e.g. Living room feature wall, Office boardroom, Master bedroom" },
           { id: "colourPreferences", label: "Preferred Color Palette & Mood", type: "text", placeholder: "e.g. Deep blues, emerald, gold leaf accents, earthy warm tones" },
           {
-            id: "roomReferenceLink",
-            label: "Room / Reference Photo Link(s)",
-            type: "url",
-            placeholder: "https://drive.google.com/...",
-            helperText: "Share photos of your wall, existing furniture, or art styles you love.",
-          },
-          {
             id: "personalStory",
-            label: "Personal Story or Theme",
+            label: "Creative theme",
             type: "textarea",
-            placeholder: "Share memories, scripture passages, or specific symbolism you would like woven into the painting...",
+            placeholder: "Describe the style or symbolism without personal details.",
           },
         ],
       },
@@ -187,7 +172,7 @@ export const INQUIRY_FORMS: Record<FormType, VentureFormConfig> = {
           { id: "deliveryNotes", label: "Delivery / Packaging Preference", type: "text", placeholder: "e.g. Stretched & framed, Rolled canvas tube for international shipping" },
           {
             id: "consent",
-            label: "I agree to be contacted by Cheerys Art Studio regarding this request.",
+            label: "I am 18 or older and agree to be contacted by Cheerys Art Studio regarding this request.",
             type: "checkbox",
             required: true,
           },
@@ -200,91 +185,23 @@ export const INQUIRY_FORMS: Record<FormType, VentureFormConfig> = {
     formType: "anim-daddy",
     ventureName: "anim_daddy",
     ventureCode: "ANIM",
-    title: "Mentoring & Admissions Inquiry",
-    subtitle: "Learn the craft behind animation, motion, and acting from industry veterans with over 20 years of experience.",
+    title: "Ask about mentoring",
+    subtitle: "For adults and parents or legal guardians only. Use your own contact details. If you’re under 18, ask a parent to enquire for you.",
     accentColor: "blue",
     badgeText: "Venture 03 • Animation Mentoring",
-    whatsappPrompt: "Hi Cheery, I just submitted an admissions inquiry for AnimDaddy.",
+    whatsappPrompt: "Hi Cheery, I’d like to discuss animation mentoring.",
     sections: [
       {
-        title: "Student Details",
+        title: "Adult contact",
+        description: "Please leave out the learner’s name, age, school, personal details and portfolio.",
         fields: [
-          { id: "studentName", label: "Student Full Name", type: "text", required: true, placeholder: "e.g. Maya Nair" },
-          {
-            id: "ageGroup",
-            label: "Age Group",
-            type: "select",
-            required: true,
-            options: ["Young Artist (Under 14)", "High School / Teen (14–18)", "College / University Student", "Working Professional / Career Transition", "Parent Inquiring for Child"],
-          },
-          { id: "parentGuardian", label: "Parent / Guardian Name (If under 18)", type: "text", placeholder: "e.g. Sunil Nair" },
-          { id: "whatsapp", label: "WhatsApp Contact", type: "tel", required: true, placeholder: "+91 98765 43210" },
-          { id: "email", label: "Email Address", type: "email", required: true, placeholder: "maya@example.com" },
-          { id: "location", label: "City & Country", type: "text", required: true, placeholder: "e.g. Chennai, India" },
-        ],
-      },
-      {
-        title: "Learning Track & Preferences",
-        fields: [
-          {
-            id: "mentoringMode",
-            label: "Preferred Learning Mode",
-            type: "select",
-            required: true,
-            options: ["Online Guided Mentoring (1-on-1 Feedback)", "Offline In-Person Workshop (Homes / Spaces)", "School / College Institutional Program"],
-          },
-          {
-            id: "currentLevel",
-            label: "Current Drawing & Art Level",
-            type: "select",
-            required: true,
-            options: ["Complete Beginner (Curious to learn)", "Hobby Sketcher / Doodler", "Intermediate (Digital or Paper)", "Advanced / Animation Student looking for polish"],
-          },
-          {
-            id: "trackInterest",
-            label: "Modules / Track of Interest",
-            type: "select",
-            required: true,
-            options: [
-              "Foundation Stepping Stones (Levels A – D)",
-              "Character Body Mechanics (Modules 1 – 4)",
-              "Acting & Storytelling (Modules 3, 5, 9)",
-              "Concept Art & Pre-Production (Modules 6, 8)",
-              "The Art of Caricature Masterclass (Module 12)",
-              "Full Professional 2D Animation Track (Modules 10, 11)",
-            ],
-          },
-          {
-            id: "learningGoal",
-            label: "What is your main goal in joining AnimDaddy?",
-            type: "textarea",
-            placeholder: "e.g. Want to understand how to make my sketches move, prepare a portfolio for art school, or learn character acting...",
-          },
-          {
-            id: "portfolioLink",
-            label: "Current Sketches / Portfolio Link (Optional)",
-            type: "url",
-            placeholder: "https://instagram.com/... or Google Drive",
-            helperText: "Share 2–3 recent sketches or animations to help us tailor our initial assessment.",
-          },
-        ],
-      },
-      {
-        title: "Timing & Confirmation",
-        fields: [
-          {
-            id: "desiredStart",
-            label: "Desired Start Time",
-            type: "select",
-            options: ["Immediate / Upcoming Batch", "Next Month", "Weekend Only Workshop", "Flexible"],
-          },
-          { id: "notes", label: "Special Requests or Inquiries", type: "textarea", placeholder: "Any questions on fee structure, batch timings, or equipment?" },
-          {
-            id: "consent",
-            label: "I consent to receive mentoring syllabus and fee details from AnimDaddy.",
-            type: "checkbox",
-            required: true,
-          },
+          { id: "adultRole", label: "I am enquiring as", type: "select", required: true,
+            options: ["Parent or legal guardian", "Adult learner", "Adult representing a school"] },
+          { id: "fullName", label: "Your name (adult only)", type: "text", required: true },
+          { id: "whatsapp", label: "Your WhatsApp number", type: "tel", required: true },
+          { id: "trackInterest", label: "Programme", type: "select", required: true,
+            options: ["Foundation", "Advanced animation", "Workshops", "Help me choose"] },
+          { id: "consent", label: "I am 18 or older, am using my own details and agree to a reply about this enquiry on WhatsApp.", type: "checkbox", required: true },
         ],
       },
     ],
@@ -342,13 +259,6 @@ export const INQUIRY_FORMS: Record<FormType, VentureFormConfig> = {
             required: true,
             placeholder: "Describe the artwork: scripture verse, event theme, typography style, or custom illustration needed...",
           },
-          {
-            id: "logoArtworkLink",
-            label: "Artwork / Logo / Reference Link",
-            type: "url",
-            placeholder: "https://drive.google.com/...",
-            helperText: "Share vector files (AI, EPS, SVG) or high-res PNG references if available.",
-          },
         ],
       },
       {
@@ -358,7 +268,7 @@ export const INQUIRY_FORMS: Record<FormType, VentureFormConfig> = {
           { id: "budget", label: "Target Budget per Piece or Total", type: "text", placeholder: "e.g. ₹600 – ₹900 per t-shirt" },
           {
             id: "consent",
-            label: "I consent to Cheerys Tees contacting me with mockup samples and batch pricing.",
+            label: "I am 18 or older and consent to Cheerys Tees contacting me with mockup samples and batch pricing.",
             type: "checkbox",
             required: true,
           },
@@ -367,3 +277,31 @@ export const INQUIRY_FORMS: Record<FormType, VentureFormConfig> = {
     ],
   },
 };
+
+// The server accepts only the current public form, including an affirmative adult
+// response. A cached version with child or file fields must never reach Sheets.
+export function validatedInquiry(type: unknown, input: unknown) {
+  if (typeof type !== "string" || !Object.hasOwn(INQUIRY_FORMS, type)) return;
+  if (!input || typeof input !== "object" || Array.isArray(input)) return;
+  const fields = input as Record<string, unknown>;
+  const definitions = INQUIRY_FORMS[type as FormType].sections.flatMap(s => s.fields);
+  if (Object.keys(fields).some(k => !definitions.some(d => d.id === k))) return;
+  if (fields.consent !== true) return;
+  const clean: Record<string, string> = {};
+  for (const field of definitions) {
+    if (field.type === "checkbox") continue;
+    const value = fields[field.id] ?? "";
+    if (typeof value !== "string") return;
+    const text = value.trim();
+    if (field.required && !text) return;
+    if (!text) continue;
+    if (text.length > (field.type === "textarea" ? 1200 : 160)) return;
+    if (field.options && !field.options.includes(text)) return;
+    if (field.type === "tel" && (!/^\+?[0-9 ()-]{7,24}$/.test(text) || text.replace(/\D/g, "").length < 7)) return;
+    if (field.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text)) return;
+    if (/(?:https?:\/\/|www\.)/i.test(text)) return;
+    // Send plain text, even if the sheet interprets leading operators as formulas.
+    clean[field.id] = /^[=+@-]/.test(text) ? "'" + text : text;
+  }
+  return clean;
+}

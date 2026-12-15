@@ -35,6 +35,7 @@ export function FormField({
           id={id}
           required={required}
           rows={3}
+          maxLength={1200}
           value={typeof value === "string" ? value : ""}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
@@ -82,6 +83,7 @@ export function FormField({
       {["text", "email", "tel", "url"].includes(type) && (
         <input
           type={type}
+          maxLength={type === "tel" ? 24 : 160}
           id={id}
           required={required}
           value={typeof value === "string" ? value : ""}

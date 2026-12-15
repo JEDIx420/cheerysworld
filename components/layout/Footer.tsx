@@ -138,7 +138,7 @@ export function Footer() {
           </div>
           <div className="flex items-center gap-6">
             <span>Cheery Signature Studio</span>
-            <span>Handcrafted Frontend</span>
+            <Link href="/privacy" className="text-stone-300 underline hover:text-white">Privacy</Link>
           </div>
         </div>
       </div>

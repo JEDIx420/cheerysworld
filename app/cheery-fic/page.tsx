@@ -16,7 +16,7 @@ export default function CheeryFicPage() {
     {
       step: "01",
       title: "Share Your Photos & Story",
-      desc: "Send high-res reference photos and tell Cheery about personality quirks, favorite clothes, props, or special memories.",
+      desc: "Start with the occasion and style. Discuss reference photos with the studio later, with permission from everyone shown.",
       icon: Camera,
     },
     {

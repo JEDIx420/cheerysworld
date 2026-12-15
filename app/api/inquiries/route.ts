@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { validatedInquiry } from "@/data/inquiryForms";
 import { getCheeryWhatsAppNumber } from "@/lib/whatsapp";
 
 // Default Target Sheet ID as specified in requirements:
@@ -24,39 +25,18 @@ export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
 
-    const {
-      formType,
-      sourcePath = "/",
-      fields = {},
-      honeypot = "",
-    } = body;
-
-    // 1. Honeypot anti-spam check: if bot filled hidden field, reject quietly
-    if (honeypot && String(honeypot).trim() !== "") {
+    const { formType, honeypot } = body ?? {};
+    const fields = validatedInquiry(formType, body?.fields);
+    if (honeypot || !fields) {
       return NextResponse.json(
-        { error: "Spam submission detected" },
+        { error: "Check your details, remove links and confirm you’re an adult who agrees to a reply. Refresh the page if you have an older form." },
         { status: 400 }
       );
     }
 
-    // 2. Validate mandatory form payload
-    if (!formType || typeof fields !== "object" || fields === null) {
-      return NextResponse.json(
-        { error: "Invalid form payload. Missing venture or fields." },
-        { status: 400 }
-      );
-    }
-
-    const fullName = String(fields.fullName || fields.studentName || "").trim();
-    const whatsapp = String(fields.whatsapp || "").trim();
-
-    if (!fullName || !whatsapp) {
-      return NextResponse.json(
-        { error: "Full name and WhatsApp number are required." },
-        { status: 400 }
-      );
-    }
-
+    const sourcePath = "/" + formType;
+    const fullName = fields.fullName;
+    const whatsapp = fields.whatsapp;
     // 3. Generate unique submission ID: CW-<venture>-<timestamp>-<shortId>
     const timestamp = Date.now();
     const shortId = Math.random().toString(36).substring(2, 7).toUpperCase();
@@ -77,13 +57,13 @@ export async function POST(request: NextRequest) {
       name: fullName,
       whatsapp,
       email: fields.email || "",
-      city: fields.city || fields.location || "",
+      city: fields.city || "",
       status: "New",
       priority: "Normal",
       preferredContact: "WhatsApp",
       sourcePath,
-      summary: fields.summary || fields.personalStory || fields.learningGoal || fields.designTheme || fields.flavourNotes || "",
-      consent: Boolean(fields.consent),
+      summary: fields.adultRole || "",
+      consent: true,
     };
 
     // 5. Check if webhook is configured
@@ -91,102 +71,42 @@ export async function POST(request: NextRequest) {
     const sheetId = process.env.GOOGLE_SHEET_ID || DEFAULT_SHEET_ID;
     const sharedSecret = process.env.GOOGLE_SHEETS_SHARED_SECRET || "";
 
-    if (!webhookUrl) {
-      return NextResponse.json(
-        {
-          success: false,
-          configured: false,
-          submissionId,
-          message:
-            "Google Sheets intake webhook is not configured yet in this environment. Your inquiry has been formatted below so you can proceed directly via WhatsApp without losing any details.",
-          data: {
-            submissionId,
-            normalizedMasterLead,
-            ventureDetails: fields,
-          },
-        },
-        { status: 200 }
-      );
-    }
+    const unconfirmed = () => NextResponse.json({
+      success: false,
+      configured: Boolean(webhookUrl),
+      submissionId,
+      message: "No delivery confirmation was received. Use WhatsApp to check with the studio before trying again.",
+    });
+    if (!webhookUrl) return unconfirmed();
 
-    // 6. Forward payload to Google Sheets Webhook / Apps Script
+    const ventureFields = {
+      ...fields,
+      consent: true,
+      // The studio's existing spreadsheet uses fixed student and guardian columns.
+      ...(formType === "anim-daddy" && {
+        studentName: fields.adultRole === "Adult learner" ? fullName : "Adult contact only",
+        parentGuardian: fields.adultRole === "Parent or legal guardian" ? fullName : "",
+      }),
+    };
     try {
-      const webhookPayload = {
-        sheetId,
-        sharedSecret,
-        submissionId,
-        submittedAt: submissionTime,
-        formType,
-        sourcePath,
-        masterLead: normalizedMasterLead,
-        ventureFields: fields,
-      };
-
-      const webhookResponse = await fetch(webhookUrl, {
+      const response = await fetch(webhookUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(webhookPayload),
+        body: JSON.stringify({
+          sheetId, sharedSecret, submissionId, submittedAt: submissionTime,
+          formType, sourcePath, masterLead: normalizedMasterLead, ventureFields,
+        }),
+        signal: AbortSignal.timeout(15_000),
       });
-
-      if (!webhookResponse.ok) {
-        throw new Error(`Google Sheets Webhook returned HTTP ${webhookResponse.status}`);
-      }
-
-      const webhookResult = await webhookResponse.json();
-
-      // Per instruction: Validate that webhookResult.success is explicitly true!
-      // Do not show "Inquiry Recorded Successfully" unless the Sheet actually confirmed the append!
-      if (!webhookResult || webhookResult.success !== true) {
-        const errMsg = webhookResult?.error || "Unknown Google Apps Script write failure";
-        console.error("Apps Script returned failure result:", webhookResult);
-
-        return NextResponse.json(
-          {
-            success: false,
-            configured: true,
-            submissionId,
-            message: `The inquiry could not be recorded into the Google Sheet: ${errMsg}. You can proceed directly with Cheery on WhatsApp.`,
-            data: {
-              submissionId,
-              normalizedMasterLead,
-              ventureDetails: fields,
-            },
-            webhookResult,
-          },
-          { status: 200 }
-        );
-      }
-
+      if (!response.ok || (await response.json()).success !== true) return unconfirmed();
       return NextResponse.json({
-        success: true,
-        configured: true,
-        submissionId,
-        message: "Your inquiry has been successfully recorded in the Cheerys studio queue!",
-        webhookResult,
+        success: true, configured: true, submissionId,
+        message: "Your enquiry has reached the studio.",
       });
-    } catch (webhookErr: unknown) {
-      console.error("Error dispatching to Google Sheets webhook:", webhookErr);
-      return NextResponse.json(
-        {
-          success: false,
-          configured: true,
-          submissionId,
-          message:
-            "We encountered a temporary connection issue while recording to Google Sheets, but your inquiry data was generated. You can send it directly to Cheery via WhatsApp.",
-          data: {
-            submissionId,
-            normalizedMasterLead,
-            ventureDetails: fields,
-          },
-        },
-        { status: 200 }
-      );
+    } catch {
+      return unconfirmed();
     }
-  } catch (error: unknown) {
-    console.error("Inquiries API error:", error);
-    return NextResponse.json(
-      { error: "Server error processing inquiry." },
-      { status: 500 }
-    );
+  } catch {
+    return NextResponse.json({ error: "Please check your enquiry." }, { status: 400 });
   }
 }

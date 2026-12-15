@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { usePathname } from "next/navigation";
+import Link from "next/link";
 import { FormType, INQUIRY_FORMS } from "@/data/inquiryForms";
 import { FormField } from "./FormField";
 import { CheckCircle2, MessageCircle, AlertCircle, Sparkles, Send } from "lucide-react";
@@ -15,7 +15,7 @@ export function VentureInquiryForm({
   onSuccess?: (submissionId: string) => void;
 }) {
   const config = INQUIRY_FORMS[formType];
-  const pathname = usePathname();
+
 
   const [formValues, setFormValues] = useState<Record<string, string | boolean>>({});
   const [honeypot, setHoneypot] = useState("");
@@ -25,7 +25,6 @@ export function VentureInquiryForm({
     configured: boolean;
     submissionId: string;
     message: string;
-    whatsappText?: string;
   } | null>(null);
   const [errorMessage, setErrorMessage] = useState("");
 
@@ -44,7 +43,6 @@ export function VentureInquiryForm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           formType,
-          sourcePath: pathname || "/",
           fields: formValues,
           honeypot,
         }),
@@ -56,32 +54,10 @@ export function VentureInquiryForm({
         throw new Error(data.error || "Submission failed. Please check required fields.");
       }
 
-      // Prepare fallback WhatsApp summary text
-      const summaryLines = [
-        `*CHEERYS INQUIRY — ${config.ventureName.toUpperCase()}*`,
-        `Ref ID: ${data.submissionId}`,
-        `Name: ${formValues.fullName || formValues.studentName || ""}`,
-        `Contact: ${formValues.whatsapp || ""}`,
-      ];
-
-      Object.entries(formValues).forEach(([k, v]) => {
-        if (!["fullName", "studentName", "whatsapp", "consent"].includes(k) && v) {
-          summaryLines.push(`${k}: ${v}`);
-        }
-      });
-
-      const formattedWhatsappText = summaryLines.join("\n");
-
-      setSubmissionResult({
-        success: data.success,
-        configured: data.configured,
-        submissionId: data.submissionId,
-        message: data.message,
-        whatsappText: formattedWhatsappText,
-      });
-
-      if (onSuccess) {
-        onSuccess(data.submissionId);
+      setSubmissionResult(data);
+      if (data.success && data.configured) {
+        setFormValues({});
+        onSuccess?.(data.submissionId);
       }
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : "Network error. Please try again.";
@@ -89,14 +65,6 @@ export function VentureInquiryForm({
     } finally {
       setIsSubmitting(false);
     }
-  };
-
-  const getWhatsAppHref = () => {
-    const message = submissionResult?.whatsappText
-      ? `${config.whatsappPrompt}\n\n${submissionResult.whatsappText}`
-      : config.whatsappPrompt;
-
-    return buildCheeryWhatsAppUrl(message);
   };
 
   // SUCCESS / CONFIRMATION STATE
@@ -120,7 +88,7 @@ export function VentureInquiryForm({
             Reference ID: {submissionResult.submissionId}
           </span>
           <h3 className="text-2xl sm:text-3xl font-black font-serif text-stone-900">
-            {isLiveRecorded ? "Inquiry Recorded Successfully!" : "Inquiry Prepared For Studio Review"}
+            {isLiveRecorded ? "Inquiry Recorded Successfully!" : "We couldn’t confirm delivery"}
           </h3>
           <p className="mt-3 text-stone-600 text-sm max-w-lg mx-auto leading-relaxed">
             {submissionResult.message}
@@ -136,10 +104,10 @@ export function VentureInquiryForm({
             </span>
           </div>
           <p className="text-xs text-stone-600">
-            Click below to open WhatsApp with your reference ID ({submissionResult.submissionId}) and project summary pre-filled.
+            WhatsApp opens with a general greeting. Your answers stay out of the link. You can add your reference number in the chat.
           </p>
           <a
-            href={getWhatsAppHref()}
+            href={buildCheeryWhatsAppUrl("Hello Cheery, I have a studio enquiry.")}
             target="_blank"
             rel="noopener noreferrer"
             className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-stone-900 hover:bg-stone-950 text-white font-mono text-xs font-bold transition-all shadow-md"
@@ -154,11 +122,11 @@ export function VentureInquiryForm({
             type="button"
             onClick={() => {
               setSubmissionResult(null);
-              setFormValues({});
+
             }}
             className="text-xs font-mono text-stone-500 hover:text-stone-900 underline"
           >
-            Submit Another Request
+            {isLiveRecorded ? "Submit another request" : "Return to your form"}
           </button>
         </div>
       </div>
@@ -250,7 +218,8 @@ export function VentureInquiryForm({
             )}
           </button>
           <span className="block text-center text-[11px] font-mono text-stone-500 mt-2.5">
-            Your details are kept private and shared only with Cheery.
+            Cheery uses Google Sheets to handle enquiries. Please keep children’s information and private links out of this form.{" "}
+            <Link href="/privacy" className="underline">Privacy notice</Link>
           </span>
         </div>
       </form>
