@@ -278,6 +278,9 @@ export const INQUIRY_FORMS: Record<FormType, VentureFormConfig> = {
   },
 };
 
+// Bump whenever the adult contact terms or use of answers changes.
+export const REPLY_NOTICE_VERSION = "2026-12-15.1";
+
 // The server accepts only the current public form, including an affirmative adult
 // response. A cached version with child or file fields must never reach Sheets.
 export function validatedInquiry(type: unknown, input: unknown) {

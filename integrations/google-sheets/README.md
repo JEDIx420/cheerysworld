@@ -64,7 +64,15 @@ This integration allows website inquiry forms across all four ventures to reliab
    GOOGLE_SHEETS_WEBHOOK_URL=https://script.google.com/macros/s/AKfycb.../exec
    ```
 
-*(Optional)* If you set a `SHARED_SECRET` in Apps Script Script Properties, also set `GOOGLE_SHEETS_SHARED_SECRET=<secret>` in your environment.
+## Matching the website and receiver
+
+The receiver requires a matching `SHARED_SECRET` in Apps Script properties and `GOOGLE_SHEETS_SHARED_SECRET` in the Netlify production runtime. Set both privately. Do not print the values or store them in source. If the studio has changed workbooks, set `WORKBOOK_ID` in Apps Script to the same approved workbook as `GOOGLE_SHEET_ID`.
+
+For an existing integration, keep the active endpoint until the website sends the new notice version, both secret settings are confirmed, and a controlled test against a separate workbook passes. Update the existing Apps Script deployment to a new version to retain its URL. A Git push only releases the website. The Google Apps Script deployment is separate.
+
+Run `node tests/privacy.mjs` and `node tests/webhook.mjs` offline. Test any future notice changes in both the website and receiver. The recorded notice version identifies the adult reply wording in Git. It does not establish parental authority for sharing a child’s records or media. Do not upload student material through this form.
+
+For a privacy request, check the same reference in the main and venture tabs. Verify the requester, check for messages, exports, backups and applicable holds, then record the disposition for each copy. A browser reset cannot remove a saved row.
 
 ---
 
@@ -86,9 +94,6 @@ Response:
 
 ---
 
-## 🔄 Graceful WhatsApp Fallback
+## Unconfirmed receipt
 
-If `GOOGLE_SHEETS_WEBHOOK_URL` is omitted or unconfigured:
-- The site does **not** fake a success.
-- It formats the inquiry into a unique ID (`CW-<VENTURE>-<TIMESTAMP>-<ID>`).
-- It opens a pre-filled direct WhatsApp link to Cheery at `+91 9447450825` (`https://wa.me/919447450825?text=...`).
+The site offers a WhatsApp handoff with a generic greeting if the webhook does not confirm a write. It never puts form answers into that link. Check both workbook tabs for the reference before retrying.

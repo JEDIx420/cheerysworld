@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { validatedInquiry } from "@/data/inquiryForms";
+import { validatedInquiry, REPLY_NOTICE_VERSION } from "@/data/inquiryForms";
 import { getCheeryWhatsAppNumber } from "@/lib/whatsapp";
 
 // Default Target Sheet ID as specified in requirements:
@@ -27,7 +27,7 @@ export async function POST(request: NextRequest) {
 
     const { formType, honeypot } = body ?? {};
     const fields = validatedInquiry(formType, body?.fields);
-    if (honeypot || !fields) {
+    if (honeypot || !fields || body.noticeVersion !== REPLY_NOTICE_VERSION) {
       return NextResponse.json(
         { error: "Check your details, remove links and confirm you’re an adult who agrees to a reply. Refresh the page if you have an older form." },
         { status: 400 }
@@ -39,7 +39,7 @@ export async function POST(request: NextRequest) {
     const whatsapp = fields.whatsapp;
     // 3. Generate unique submission ID: CW-<venture>-<timestamp>-<shortId>
     const timestamp = Date.now();
-    const shortId = Math.random().toString(36).substring(2, 7).toUpperCase();
+    const shortId = crypto.randomUUID().slice(0, 12).toUpperCase();
     const venturePrefix = String(formType).replace("cheerys-", "").replace("cheery-", "").toUpperCase();
     const submissionId = `CW-${venturePrefix}-${timestamp}-${shortId}`;
 
@@ -62,7 +62,10 @@ export async function POST(request: NextRequest) {
       priority: "Normal",
       preferredContact: "WhatsApp",
       sourcePath,
-      summary: fields.adultRole || "",
+      // Use the existing Summary column so the recorded consent remains traceable
+      // without adding a second copy of the adult's contact details.
+      summary: [fields.adultRole, fields.commissionType || fields.artMedium || fields.trackInterest || fields.orderType,
+        "Reply consent " + REPLY_NOTICE_VERSION].filter(Boolean).join(" · "),
       consent: true,
     };
 
@@ -94,7 +97,8 @@ export async function POST(request: NextRequest) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           sheetId, sharedSecret, submissionId, submittedAt: submissionTime,
-          formType, sourcePath, masterLead: normalizedMasterLead, ventureFields,
+          formType, sourcePath, noticeVersion: REPLY_NOTICE_VERSION,
+          masterLead: normalizedMasterLead, ventureFields,
         }),
         signal: AbortSignal.timeout(15_000),
       });

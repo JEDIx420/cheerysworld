@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { FormType, INQUIRY_FORMS } from "@/data/inquiryForms";
+import { FormType, INQUIRY_FORMS, REPLY_NOTICE_VERSION } from "@/data/inquiryForms";
 import { FormField } from "./FormField";
 import { CheckCircle2, MessageCircle, AlertCircle, Sparkles, Send } from "lucide-react";
 import { buildCheeryWhatsAppUrl } from "@/lib/whatsapp";
@@ -44,6 +44,7 @@ export function VentureInquiryForm({
         body: JSON.stringify({
           formType,
           fields: formValues,
+          noticeVersion: REPLY_NOTICE_VERSION,
           honeypot,
         }),
       });
@@ -157,7 +158,7 @@ export function VentureInquiryForm({
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="space-y-8">
+      <form autoComplete="off" onSubmit={handleSubmit} className="space-y-8">
         {/* Anti-spam honeypot */}
         <div className="hidden" aria-hidden="true">
           <label htmlFor="form_hp">Leave this empty</label>
@@ -218,8 +219,17 @@ export function VentureInquiryForm({
             )}
           </button>
           <span className="block text-center text-[11px] font-mono text-stone-500 mt-2.5">
-            Cheery uses Google Sheets to handle enquiries. Please keep children’s information and private links out of this form.{" "}
-            <Link href="/privacy" className="underline">Privacy notice</Link>
+            Cheery records your enquiry and permission for a reply in Google Sheets. Leave out children’s details and private links. You can withdraw permission through the{" "}
+            <Link href="/privacy" className="underline">privacy contact</Link>.
+          </span>
+          <span className="block text-center mt-3">
+            <button type="button" disabled={isSubmitting} className="text-xs text-stone-700 underline underline-offset-4 disabled:opacity-50"
+              onClick={() => {
+                setFormValues({});
+                setHoneypot("");
+                setErrorMessage("");
+              }}
+            >Clear answers on this device</button>
           </span>
         </div>
       </form>

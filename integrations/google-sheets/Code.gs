@@ -19,6 +19,32 @@ function doGet() {
   });
 }
 
+function acceptCurrentInquiry(payload) {
+  var fields = payload.ventureFields || {};
+  var lead = payload.masterLead || {};
+  if (payload.noticeVersion !== "2026-12-15.1" || fields.consent !== true || lead.consent !== true ||
+      !fields.fullName || !fields.whatsapp || fields.fullName !== lead.name || fields.whatsapp !== lead.whatsapp) return false;
+
+  var common = ["fullName", "whatsapp", "consent"];
+  var extra = {
+    "cheery-fic": ["email", "city", "commissionType", "numberOfPeople", "preferredStyle", "occasion", "backgroundProps", "deadline", "deliveryFormat", "notes"],
+    "cheerys-art": ["email", "city", "artMedium", "dimensions", "roomSpace", "colourPreferences", "personalStory", "deadline", "budgetRange", "deliveryNotes"],
+    "cheerys-tees": ["email", "city", "orderType", "garmentType", "quantity", "colors", "sizesBreakdown", "designTheme", "deadline", "budget"],
+    "anim-daddy": ["adultRole", "trackInterest", "studentName", "parentGuardian"]
+  };
+  if (!Object.prototype.hasOwnProperty.call(extra, payload.formType)) return false;
+  if (payload.formType === "anim-daddy") {
+    if (["Parent or legal guardian", "Adult learner", "Adult representing a school"].indexOf(fields.adultRole) < 0 ||
+        fields.studentName !== (fields.adultRole === "Adult learner" ? fields.fullName : "Adult contact only") ||
+        fields.parentGuardian !== (fields.adultRole === "Parent or legal guardian" ? fields.fullName : "")) return false;
+  }
+  var allowed = common.concat(extra[payload.formType]);
+  return Object.keys(fields).every(function(k) {
+    return allowed.indexOf(k) >= 0 && (k === "consent" ||
+      (typeof fields[k] === "string" && fields[k].length <= 1200 && !/(?:https?:\/\/|www\.)/i.test(fields[k])));
+  });
+}
+
 function doPost(e) {
   try {
     if (!e || !e.postData || !e.postData.contents) {
@@ -31,14 +57,19 @@ function doPost(e) {
       .getScriptProperties()
       .getProperty("SHARED_SECRET");
 
-    if (scriptSecret && payload.sharedSecret !== scriptSecret) {
+    if (!scriptSecret || payload.sharedSecret !== scriptSecret) {
       return jsonResponse({
         success: false,
         error: "Unauthorized: invalid shared secret"
       });
     }
 
-    var spreadsheetId = payload.sheetId || DEFAULT_SPREADSHEET_ID;
+    // Only the studio chooses the destination. An outdated website must not
+    // reintroduce collection of a child's details or file links.
+    var spreadsheetId = PropertiesService.getScriptProperties().getProperty("WORKBOOK_ID") || DEFAULT_SPREADSHEET_ID;
+    if ((payload.sheetId && payload.sheetId !== spreadsheetId) || !acceptCurrentInquiry(payload)) {
+      return jsonResponse({ success: false, error: "Please refresh the studio form." });
+    }
     var ss = SpreadsheetApp.openById(spreadsheetId);
 
     var submissionId = payload.submissionId || ("CW-" + Date.now());
@@ -106,7 +137,9 @@ function doPost(e) {
     var ventureResult = appendRecordByHeaders(ventureSheet, ventureRecord);
     if (!ventureResult.success) {
       try {
-        if (masterResult.row === masterSheet.getLastRow()) {
+        var idColumn = getHeaders(masterSheet).indexOf("Submission ID") + 1;
+        if (idColumn && masterResult.row === masterSheet.getLastRow() &&
+            masterSheet.getRange(masterResult.row, idColumn).getDisplayValue() === submissionId) {
           masterSheet.deleteRow(masterResult.row);
         }
       } catch (rollbackErr) {}
@@ -127,7 +160,7 @@ function doPost(e) {
   } catch (err) {
     return jsonResponse({
       success: false,
-      error: String(err)
+      error: "Studio write unavailable."
     });
   }
 }
@@ -172,7 +205,7 @@ function buildVentureRecord(formType, submissionId, submittedAt, lead, fields) {
       "Occasion": fields.occasion || "",
       "Number of People": fields.numberOfPeople || "",
       "Preferred Style": fields.preferredStyle || "",
-      "Reference Photo Links": fields.referencePhotoLink || "",
+      "Reference Photo Links": "",
       "Background / Props": fields.backgroundProps || "",
       "Deadline": fields.deadline || "",
       "Delivery Format": fields.deliveryFormat || "",
@@ -194,7 +227,7 @@ function buildVentureRecord(formType, submissionId, submittedAt, lead, fields) {
       "Space Type": fields.roomSpace || "",
       "Style / Mood": fields.colourPreferences || "",
       "Preferred Colours": fields.colourPreferences || "",
-      "Reference / Room Photo Links": fields.roomReferenceLink || "",
+      "Reference / Room Photo Links": "",
       "Personalisation / Story": fields.personalStory || "",
       "Deadline": fields.deadline || "",
       "Budget Range": fields.budgetRange || "",
@@ -207,7 +240,7 @@ function buildVentureRecord(formType, submissionId, submittedAt, lead, fields) {
   if (formType === "anim-daddy") {
     return merge(base, {
       "Student Name": fields.studentName || lead.name || "",
-      "Student Age Group": fields.ageGroup || "",
+      "Student Age Group": "",
       "Parent / Guardian Name": fields.parentGuardian || "",
       "WhatsApp": fields.whatsapp || lead.whatsapp || "",
       "Email": fields.email || lead.email || "",
@@ -218,7 +251,7 @@ function buildVentureRecord(formType, submissionId, submittedAt, lead, fields) {
       "Primary Goal": fields.learningGoal || "",
       "Availability": "",
       "Device / Software Access": "",
-      "Portfolio / Work Link": fields.portfolioLink || "",
+      "Portfolio / Work Link": "",
       "Preferred Start": fields.desiredStart || "",
       "Additional Notes": fields.notes || "",
       "Consent to Contact": fields.consent ? "Yes" : "No"
@@ -237,7 +270,7 @@ function buildVentureRecord(formType, submissionId, submittedAt, lead, fields) {
       "Sizes": fields.sizesBreakdown || "",
       "Base Colours": fields.colors || "",
       "Design Theme / Message": fields.designTheme || "",
-      "Artwork / Logo Links": fields.logoArtworkLink || "",
+      "Artwork / Logo Links": "",
       "Print Positions": "",
       "Personalisation Names / Numbers": "",
       "Event / Needed By": fields.deadline || "",
@@ -325,7 +358,8 @@ function appendRecordByHeaders(sheet, record) {
 
     for (var i = 0; i < headers.length; i++) {
       var header = headers[i];
-      row.push(record.hasOwnProperty(header) ? record[header] : "");
+      var value = record.hasOwnProperty(header) ? record[header] : "";
+      row.push(typeof value === "string" && /^[=+@-]/.test(value.trim()) ? "'" + value : value);
     }
 
     sheet.appendRow(row);
@@ -337,7 +371,7 @@ function appendRecordByHeaders(sheet, record) {
   } catch (err) {
     return {
       success: false,
-      error: String(err)
+      error: "Studio write unavailable."
     };
   }
 }
